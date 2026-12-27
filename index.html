@@ -114,7 +114,12 @@
   footer{background:var(--crna);color:var(--bela);padding:28px var(--rob);display:flex;flex-wrap:wrap;gap:8px 40px;font-size:1rem}
   footer a{text-underline-offset:4px}
 
+  /* Telefon: gumb za klic ostane na dnu, ko naslovnica ni več vidna */
+  .klic-spodaj{display:none}
   @media (max-width:820px){
+    .klic-spodaj{display:block;position:fixed;z-index:20;left:var(--rob);right:var(--rob);bottom:calc(14px + env(safe-area-inset-bottom));text-align:center;outline:3px solid var(--bela);visibility:hidden;transform:translateY(120px);transition:transform .25s,visibility .25s}
+    .klic-spodaj.viden{visibility:visible;transform:none}
+    .klic-spodaj:focus-visible{outline:3px solid var(--zelena);border-radius:999px}
     .glava nav a:not(.klic){display:none}
     .klic{font-weight:700}
     .zid{min-height:max(min(100svh,820px),660px);background-size:auto 112%;background-position:82% 100%}
@@ -138,7 +143,7 @@
     .prostor h3{margin-top:0;font-size:1.3rem}
     .prostor p{margin-top:6px;font-size:1rem;line-height:1.45}
   }
-  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.klic-spodaj{transition:none}}
 </style>
 </head>
 <body>
@@ -161,7 +166,7 @@
     <p>Čistimo poslovne prostore, stanovanja, bloke, fasade in sončne panele po vsej Sloveniji.</p>
     <div class="gumbi">
       <a class="gumb" href="tel:+38641297908">Pokličite 041 297 908</a>
-      <a class="gumb drugi" href="mailto:info@olifant.si">Pišite nam</a>
+      <a class="gumb drugi" href="mailto:info@olifant.si?subject=Povpra%C5%A1evanje%20za%20%C4%8Di%C5%A1%C4%8Denje&amp;body=Pozdravljeni%2C%0D%0A%0D%0Azanima%20me%20ponudba%20za%20%C4%8Di%C5%A1%C4%8Denje.%0D%0A%0D%0AKaj%20je%20treba%20o%C4%8Distiti%3A%20%0D%0AKraj%3A%20%0D%0APribli%C5%BEna%20velikost%3A%20%0D%0A%C5%BDeleni%20termin%3A%20%0D%0ATelefon%20za%20povratni%20klic%3A%20%0D%0A%0D%0ALep%20pozdrav">Pišite nam</a>
     </div>
   </div>
   <img class="slon" id="slon" src="slike/slon.svg" alt="" width="925" height="975">
@@ -230,7 +235,7 @@
       <a class="tel" href="tel:+38641297908">041 297 908</a>
     </div>
     <div>
-      <p><a class="posta" href="mailto:info@olifant.si">info@olifant.si</a></p>
+      <p><a class="posta" href="mailto:info@olifant.si?subject=Povpra%C5%A1evanje%20za%20%C4%8Di%C5%A1%C4%8Denje&amp;body=Pozdravljeni%2C%0D%0A%0D%0Azanima%20me%20ponudba%20za%20%C4%8Di%C5%A1%C4%8Denje.%0D%0A%0D%0AKaj%20je%20treba%20o%C4%8Distiti%3A%20%0D%0AKraj%3A%20%0D%0APribli%C5%BEna%20velikost%3A%20%0D%0A%C5%BDeleni%20termin%3A%20%0D%0ATelefon%20za%20povratni%20klic%3A%20%0D%0A%0D%0ALep%20pozdrav">info@olifant.si</a></p>
       <p>Svetovanje je brezplačno, ponudba neobvezujoča.</p>
     </div>
   </section>
@@ -239,6 +244,18 @@
 <footer>
   <span>OLIFANT d.o.o.</span><span>Srednje Bitnje 5g, 4209 Žabnica</span><a href="zasebnost.html">Zasebnost</a>
 </footer>
+<a class="gumb klic-spodaj" id="klic-spodaj" href="tel:+38641297908">Pokličite 041 297 908</a>
+<script>
+  // Gumb se skrije, kjer je številka že vidna: na naslovnici, v kontaktu in v nogi
+  if ('IntersectionObserver' in window) {
+    const vidni = new Set(), gumb = document.getElementById('klic-spodaj');
+    const o = new IntersectionObserver(v => {
+      for (const e of v) e.isIntersecting ? vidni.add(e.target) : vidni.delete(e.target);
+      gumb.classList.toggle('viden', !vidni.size);
+    }, { rootMargin: '-2px 0px' });
+    document.querySelectorAll('#zid, .kontakt .tel, footer').forEach(e => o.observe(e));
+  }
+</script>
 
 <script>
 (() => {
