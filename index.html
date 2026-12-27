@@ -75,7 +75,6 @@
   .gumb.drugi:hover{background:var(--voda)}
   .gumb,.glava{cursor:auto}.gumb{cursor:pointer}
   .slon{position:absolute;z-index:3;left:calc(var(--rob)*.6);bottom:12px;width:min(30vw,60vh,540px);height:auto;pointer-events:none}
-  .namig{position:absolute;z-index:2;right:var(--rob);bottom:24px;font-size:1rem;font-weight:500}
 
   /* Fasade: slika, opis in vprašanji skupaj */
   .fasada{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,5vw,80px);padding:clamp(56px,7vw,104px) var(--rob);align-items:center}
@@ -145,17 +144,18 @@
   @keyframes crta3{from{left:11px;width:13px;transform:none}}
   @keyframes brizg{from{opacity:1}to{opacity:0;transform:translateX(-46px)}}
   @media (hover:none){.meni-gumb.gumb:hover{background:var(--bela)}}
-  .meni{width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:0;background:var(--bela);color:var(--crna);overflow-y:auto}
+  .meni{width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:0;background:var(--bela);color:var(--crna);overflow:hidden auto}
+  .meni::backdrop{background:none}
   .meni-vse{position:relative;min-height:100%;display:flex;flex-direction:column;padding:0 var(--rob) 20px}
   .meni canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
   .meni-vse>:not(canvas){position:relative;z-index:1}
   .meni-glava{display:flex;justify-content:space-between;align-items:center;padding:14px 0}
   .meni-glava b.ime-m{font:800 1.75rem/1 var(--naslov);letter-spacing:-.03em}
   .meni ul{list-style:none;margin:4px 0 0;padding:0}
-  .meni li a{display:flex;align-items:center;height:56px;font:800 1.75rem/1.1 var(--naslov);letter-spacing:-.03em;text-decoration:none}
+  .meni li a{display:flex;align-items:center;height:clamp(44px,7.4vh,56px);font:800 1.75rem/1.1 var(--naslov);letter-spacing:-.03em;text-decoration:none}
   .meni li a:active{color:var(--gozd)}
-  .meni-slon{flex:1 1 0;min-height:0;margin:14px 0 6px -8px}
-  .meni-slon img{position:absolute;left:0;bottom:0;height:100%;max-height:300px;width:auto}
+  .meni-slon{flex:1 1 0;min-height:0;margin:14px 0 6px}
+  .meni-slon img{position:absolute;right:calc(8px - var(--rob));bottom:0;width:min(56vw,38vh,270px);height:auto;transform:scaleX(-1);pointer-events:none} /* enako velik kot na naslovnici */
   .meni .meni-curek{z-index:2}
   .meni-vse>.gumb{z-index:3;text-align:center}
   @media (max-height:520px){.meni-slon img{display:none}}
@@ -178,7 +178,6 @@
     .geslo p{margin-top:18px}
     .gumbi{margin-top:20px}
     .slon{width:min(56vw,38vh,270px);left:8px}
-    .namig{max-width:8.5em;line-height:1.3;right:16px}
     .fasada,.paneli,.kontakt{grid-template-columns:minmax(0,1fr)}
     .paneli img{order:0}
     .kontakt .tel{font-size:min(12.4vw,5.4rem)}
@@ -228,7 +227,6 @@
     </div>
   </div>
   <img class="slon" id="slon" src="slike/slon.svg" alt="" width="925" height="975">
-  <p class="namig" id="namig">Okno je še umazano. Operite ga z miško.</p>
 </header>
 
 <main>
@@ -341,10 +339,29 @@
   const meni = document.getElementById('meni');
   if (meni.showModal) {
     document.documentElement.classList.add('js');
-    document.querySelectorAll('.meni-gumb:not(#zapri)').forEach(b => b.addEventListener('click', () => { meni.showModal(); operiMeni(); }));
-    document.getElementById('zapri').addEventListener('click', () => meni.close());
+    document.querySelectorAll('.meni-gumb:not(#zapri)').forEach(b => b.addEventListener('click', () => odpriMeni(b)));
+    document.getElementById('zapri').addEventListener('click', zapriMeni);
+    meni.addEventListener('cancel', e => { e.preventDefault(); zapriMeni(); });
     meni.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', () => meni.close()));
     matchMedia('(min-width:821px)').addEventListener('change', e => { if (e.matches && meni.open) meni.close(); });
+  }
+
+  // Meni se razlije iz pritisnjenega gumba. Ob zapiranju odteče nazaj v gumb.
+  let krog, zapira;
+  const mirno = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function odpriMeni(gumb) {
+    const g = gumb.getBoundingClientRect(), x = g.left + g.width / 2, y = g.top + g.height / 2;
+    const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    krog = [`circle(${g.width / 2}px at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`];
+    meni.showModal(); operiMeni();
+    if (mirno()) return;
+    meni.animate({ clipPath: krog }, { duration: 480, easing: 'cubic-bezier(.3,.7,.2,1)' });
+  }
+  function zapriMeni() {
+    if (zapira || !meni.open) return;
+    if (mirno() || !krog) return meni.close();
+    zapira = meni.animate({ clipPath: [krog[1], krog[0]] }, { duration: 300, easing: 'cubic-bezier(.5,0,.7,.4)', fill: 'forwards' });
+    zapira.onfinish = () => { meni.close(); zapira.cancel(); zapira = null; };
   }
 
   // Slon opere meni samo ob prvem odprtju, pozneje je že čist. Povezave delujejo ves čas.
@@ -381,13 +398,14 @@
     const pot = k => { const v = Math.max(0, Math.min(4.999, k * 5)), i = Math.floor(v), f = v - i, [x, s, y] = vrste[i]; return [x - 4 + (i % 2 ? 1 - f : f) * (s + 12), y]; };
     const takoj = od => { for (let k = od; k < 1; k += .004) { umij(...pot(k)); umij(...pot(k)); } };
     const slon = meni.querySelector('.meni-slon img'), b = slon.getBoundingClientRect();
-    if (!prvic || !b.width || matchMedia('(prefers-reduced-motion:reduce)').matches) return takoj(0);
-    const x0 = b.left - o.left + b.width * .85, y0 = b.top - o.top + b.height * .07, G = 1400, kaplje = [], zacetek = performance.now();
+    if (!prvic || !b.width || mirno()) return takoj(0);
+    const x0 = b.left - o.left + b.width * .15, y0 = b.top - o.top + b.height * .07, G = 1400, kaplje = [], zacetek = performance.now() + 350; // počaka, da se meni razlije
     let k = 0, z = zacetek, dolg = 0;
     const korak = t => {
       const dt = Math.max(0, Math.min(.05, (t - z) / 1000)); z = t;
       c.clearRect(0, 0, W, H); c.lineCap = 'round';
       if (!meni.open || t - zacetek > 4000) { for (const p of kaplje) umij(p.x, p.y); return takoj(Math.max(0, k - .05)); }
+      if (t < zacetek) return requestAnimationFrame(korak);
       if (k < 1) {
         const a = k; k += dt / 1.5; dolg += dt * 620;
         while (dolg > 1) {
@@ -426,7 +444,6 @@
   const cu = document.getElementById('umazanija'), cc = document.getElementById('curek');
   const u = cu.getContext('2d'), c = cc.getContext('2d');
   const mirno = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (matchMedia('(hover: none)').matches) document.getElementById('namig').textContent = 'Okno je še umazano. Operite ga s prstom.';
   let W, H, D;
 
   // Stalno seme, da je steklo vedno enako umazano
