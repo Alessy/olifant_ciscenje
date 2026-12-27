@@ -122,14 +122,49 @@
   footer{background:var(--crna);color:var(--bela);padding:28px var(--rob);display:flex;flex-wrap:wrap;gap:8px 40px;font-size:1rem}
   footer a{text-underline-offset:4px}
 
-  /* Telefon: gumb za klic ostane na dnu, ko naslovnica ni več vidna */
-  .klic-spodaj{display:none}
+  /* Telefon: meni čez cel zaslon ter vrstica s klicem in menijem, ko naslovnica ni več vidna */
+  .meni-gumb,.spodaj{display:none}
+  .meni-gumb{align-items:center;justify-content:center;width:50px;height:50px;padding:0}
+  .meni-gumb i{position:relative;width:24px;height:18px}
+  .meni-gumb b{position:absolute;height:3px;border-radius:3px;background:var(--crna)}
+  /* Črte so vodni curki; ob odprtju srednji brizgne, druga dva se prekrižata */
+  .meni-gumb b:nth-child(1){top:0;left:6px;width:18px}
+  .meni-gumb b:nth-child(2){top:7.5px;left:0;width:24px;background:#3E9CC4}
+  .meni-gumb b:nth-child(3){top:15px;left:11px;width:13px}
+  .meni .meni-gumb b:nth-child(1){left:0;width:24px;transform:translateY(7.5px) rotate(45deg);animation:crta1 .3s}
+  .meni .meni-gumb b:nth-child(2){opacity:0;animation:brizg .4s ease-out}
+  .meni .meni-gumb b:nth-child(3){left:0;width:24px;transform:translateY(-7.5px) rotate(-45deg);animation:crta3 .3s}
+  @keyframes crta1{from{left:6px;width:18px;transform:none}}
+  @keyframes crta3{from{left:11px;width:13px;transform:none}}
+  @keyframes brizg{from{opacity:1}to{opacity:0;transform:translateX(-46px)}}
+  @media (hover:none){.meni-gumb.gumb:hover{background:var(--bela)}}
+  .meni{width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:0;background:var(--bela);color:var(--crna);overflow-y:auto}
+  .meni-vse{position:relative;min-height:100%;display:flex;flex-direction:column;padding:0 var(--rob) 20px}
+  .meni canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .meni-vse>:not(canvas){position:relative;z-index:1}
+  .meni-glava{display:flex;justify-content:space-between;align-items:center;padding:14px 0}
+  .meni-glava b.ime-m{font:800 1.75rem/1 var(--naslov);letter-spacing:-.03em}
+  .meni ul{list-style:none;margin:4px 0 0;padding:0}
+  .meni li a{display:flex;align-items:center;height:56px;font:800 1.75rem/1.1 var(--naslov);letter-spacing:-.03em;text-decoration:none}
+  .meni li a:active{color:var(--gozd)}
+  .meni-slon{flex:1 1 0;min-height:0;margin:14px 0 6px -8px}
+  .meni-slon img{position:absolute;left:0;bottom:0;height:100%;max-height:300px;width:auto}
+  .meni .meni-curek{z-index:2}
+  .meni-vse>.gumb{z-index:3;text-align:center}
+  @media (max-height:520px){.meni-slon img{display:none}}
+  html:has(.meni[open]){overflow:hidden}
   @media (max-width:820px){
-    .klic-spodaj{display:block;position:fixed;z-index:20;left:var(--rob);right:var(--rob);bottom:calc(14px + env(safe-area-inset-bottom));text-align:center;outline:3px solid var(--bela);visibility:hidden;transform:translateY(120px);transition:transform .25s,visibility .25s}
-    .klic-spodaj.viden{visibility:visible;transform:none}
-    .klic-spodaj:focus-visible{outline:3px solid var(--zelena);border-radius:999px}
+    .js .meni-gumb{display:flex;flex:none}
+    .glava{padding-top:14px;padding-bottom:14px;gap:12px}
+    .glava nav{margin-left:auto}
+    .spodaj{display:flex;gap:8px;position:fixed;z-index:20;left:var(--rob);right:var(--rob);bottom:calc(14px + env(safe-area-inset-bottom));visibility:hidden;transform:translateY(120px);transition:transform .25s,visibility .25s}
+    .spodaj.viden{visibility:visible;transform:none}
+    .spodaj .gumb{outline:3px solid var(--bela);padding:18px 20px;font-size:1.0625rem}
+    .spodaj .gumb:focus-visible{outline-color:var(--zelena);border-radius:999px}
+    .spodaj .meni-gumb{width:57px;height:57px;padding:0}
+    .spodaj .klic-spodaj{flex:1;text-align:center;white-space:nowrap}
     .glava nav a:not(.klic){display:none}
-    .klic{font-weight:700}
+    .klic{font-weight:700;white-space:nowrap}
     .zid{min-height:max(min(100svh,820px),660px);background-size:auto 112%;background-position:82% 100%}
     .geslo{margin-left:0;padding:16px var(--rob) 0}
     .geslo h1{font-size:clamp(2.3rem,13vw,7rem)}
@@ -157,7 +192,8 @@
     .koraki p{margin-top:4px;max-width:none}
     .prostor p{margin-top:6px;font-size:1rem;line-height:1.45}
   }
-  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.klic-spodaj{transition:none}}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.spodaj{transition:none}.meni-gumb b{animation:none!important}}
+  @media (max-width:339px){.glava .klic{display:none}.spodaj .klic-spodaj{padding:18px 10px;font-size:1rem}}
 </style>
 </head>
 <body>
@@ -174,6 +210,7 @@
       <a href="#kontakt">Kontakt</a>
       <a class="klic" href="tel:+38641297908">041 297 908</a>
     </nav>
+    <button class="gumb drugi meni-gumb" type="button" aria-haspopup="dialog" aria-label="Odpri meni"><i aria-hidden="true"><b></b><b></b><b></b></i></button>
   </div>
   <div class="geslo">
     <h1>Mi opravimo z&nbsp;umazanijo.</h1>
@@ -268,11 +305,104 @@
 <footer>
   <span>OLIFANT d.o.o.</span><span>Srednje Bitnje 5g, 4209 Žabnica</span><a href="zasebnost.html">Zasebnost</a>
 </footer>
-<a class="gumb klic-spodaj" id="klic-spodaj" href="tel:+38641297908">Pokličite 041 297 908</a>
+<div class="spodaj" id="spodaj">
+  <a class="gumb klic-spodaj" href="tel:+38641297908">Pokličite 041 297 908</a>
+  <button class="gumb drugi meni-gumb" type="button" aria-haspopup="dialog" aria-label="Odpri meni"><i aria-hidden="true"><b></b><b></b><b></b></i></button>
+</div>
+<dialog class="meni" id="meni" aria-label="Meni">
+  <div class="meni-vse">
+  <canvas class="meni-prah" aria-hidden="true"></canvas>
+  <div class="meni-glava"><b class="ime-m">Olifant</b><button class="gumb drugi meni-gumb" type="button" id="zapri" aria-label="Zapri meni"><i aria-hidden="true"><b></b><b></b><b></b></i></button></div>
+  <nav aria-label="Meni za telefon">
+    <ul>
+      <li><a href="#prostori">Notranji prostori</a></li>
+      <li><a href="#fasade">Fasade</a></li>
+      <li><a href="#paneli">Sončni paneli</a></li>
+      <li><a href="#narocilo">Kako poteka naročilo</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul>
+  </nav>
+  <div class="meni-slon"><img src="slike/slon.svg" alt="" width="925" height="975"></div>
+  <canvas class="meni-curek" aria-hidden="true"></canvas>
+  <a class="gumb" href="tel:+38641297908">Pokličite 041 297 908</a>
+  </div>
+</dialog>
 <script>
-  // Gumb se skrije, kjer je številka že vidna: na naslovnici, v kontaktu in v nogi
+  // Meni za telefon: zapre ga gumb, tipka Esc, gumb Nazaj na Androidu ali izbira odseka
+  const meni = document.getElementById('meni');
+  if (meni.showModal) {
+    document.documentElement.classList.add('js');
+    document.querySelectorAll('.meni-gumb:not(#zapri)').forEach(b => b.addEventListener('click', () => { meni.showModal(); operiMeni(); }));
+    document.getElementById('zapri').addEventListener('click', () => meni.close());
+    meni.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', () => meni.close()));
+    matchMedia('(min-width:821px)').addEventListener('change', e => { if (e.matches && meni.open) meni.close(); });
+  }
+
+  // Slon opere meni samo ob prvem odprtju, pozneje je že čist. Povezave delujejo ves čas.
+  let opran = '';
+  function operiMeni() {
+    const [cu, cc] = meni.querySelectorAll('canvas'), u = cu.getContext('2d'), c = cc.getContext('2d');
+    const W = cu.clientWidth, H = cu.clientHeight, D = Math.min(devicePixelRatio || 1, 2), prvic = !opran;
+    if (opran === W + 'x' + H) return;
+    opran = W + 'x' + H;
+    let seme = 7; const n = () => (seme = seme * 16807 % 2147483647) / 2147483647;
+    for (const [k, x] of [[cu, u], [cc, c]]) { k.width = W * D; k.height = H * D; x.setTransform(D, 0, 0, D, 0, 0); }
+    u.fillStyle = '#C4BDAD'; u.fillRect(0, 0, W, H);
+    for (let i = 0; i < 20; i++) {
+      const x = n() * W, y = n() * H, r = 40 + n() * 120, g = u.createRadialGradient(x, y, 0, x, y, r);
+      g.addColorStop(0, `rgba(120,122,88,${.1 + n() * .16})`); g.addColorStop(1, 'rgba(120,122,88,0)');
+      u.fillStyle = g; u.fillRect(x - r, y - r, 2 * r, 2 * r);
+    }
+    for (let i = 0; i < W / 16; i++) {
+      const l = H * (.12 + n() * .5), g = u.createLinearGradient(0, 0, 0, l);
+      g.addColorStop(0, `rgba(92,94,66,${.08 + n() * .2})`); g.addColorStop(1, 'rgba(92,94,66,0)');
+      u.fillStyle = g; u.fillRect(n() * W, 0, 2 + n() * 10, l);
+    }
+    for (let i = 0; i < W * H / 170; i++) { u.fillStyle = n() > .5 ? 'rgba(70,64,48,.13)' : 'rgba(255,255,255,.16)'; u.fillRect(n() * W, n() * H, 1 + n() * 2, 1 + n() * 2); }
+    u.globalCompositeOperation = 'destination-out';
+    const R = 38, umij = (x, y) => {
+      const g = u.createRadialGradient(x, y, R * .3, x, y, R);
+      g.addColorStop(0, 'rgba(0,0,0,.6)'); g.addColorStop(1, 'rgba(0,0,0,0)'); u.fillStyle = g; u.fillRect(x - R, y - R, 2 * R, 2 * R);
+    };
+    // Ena poteza čez vsako povezavo, od spodnje proti zgornji
+    const o = cu.getBoundingClientRect(), vrste = [...meni.querySelectorAll('li a')].map(a => {
+      const v = document.createRange(); v.selectNodeContents(a); const b = v.getBoundingClientRect();
+      return [b.left - o.left, b.width, b.top - o.top + b.height / 2];
+    }).reverse();
+    const pot = k => { const v = Math.max(0, Math.min(4.999, k * 5)), i = Math.floor(v), f = v - i, [x, s, y] = vrste[i]; return [x - 4 + (i % 2 ? 1 - f : f) * (s + 12), y]; };
+    const takoj = od => { for (let k = od; k < 1; k += .004) { umij(...pot(k)); umij(...pot(k)); } };
+    const slon = meni.querySelector('.meni-slon img'), b = slon.getBoundingClientRect();
+    if (!prvic || !b.width || matchMedia('(prefers-reduced-motion:reduce)').matches) return takoj(0);
+    const x0 = b.left - o.left + b.width * .85, y0 = b.top - o.top + b.height * .07, G = 1400, kaplje = [], zacetek = performance.now();
+    let k = 0, z = zacetek, dolg = 0;
+    const korak = t => {
+      const dt = Math.max(0, Math.min(.05, (t - z) / 1000)); z = t;
+      c.clearRect(0, 0, W, H); c.lineCap = 'round';
+      if (!meni.open || t - zacetek > 4000) { for (const p of kaplje) umij(p.x, p.y); return takoj(Math.max(0, k - .05)); }
+      if (k < 1) {
+        const a = k; k += dt / 1.5; dolg += dt * 620;
+        while (dolg > 1) {
+          dolg--;
+          const [px, py] = pot(a + Math.random() * (k - a)), q = Math.random() * 7, m = Math.sqrt(Math.random()) * 18, L = .26 + Math.random() * .03;
+          const x = px + Math.cos(q) * m, y = py + Math.sin(q) * m;
+          kaplje.push({ x, y, L, t: 0, vx: (x - x0) / L, vy: (y - y0) / L - G * L / 2, w: 1.2 + Math.random() * 2.6, m: Math.random() < .4 });
+        }
+      }
+      for (let i = kaplje.length; i--;) {
+        const p = kaplje[i]; p.t += dt;
+        if (p.t >= p.L) { umij(p.x, p.y); kaplje.splice(i, 1); continue; }
+        const x = x0 + p.vx * p.t, y = y0 + p.vy * p.t + G * p.t * p.t / 2, d = Math.min(p.t, .02);
+        c.strokeStyle = p.m ? 'rgba(126,196,224,.9)' : 'rgba(255,255,255,.85)'; c.lineWidth = p.w;
+        c.beginPath(); c.moveTo(x - p.vx * d, y - (p.vy + G * p.t) * d); c.lineTo(x, y); c.stroke();
+      }
+      if (k < 1 || kaplje.length) requestAnimationFrame(korak);
+    };
+    requestAnimationFrame(korak);
+  }
+
+  // Vrstica se skrije, kjer je številka že vidna: na naslovnici, v kontaktu in v nogi
   if ('IntersectionObserver' in window) {
-    const vidni = new Set(), gumb = document.getElementById('klic-spodaj');
+    const vidni = new Set(), gumb = document.getElementById('spodaj');
     const o = new IntersectionObserver(v => {
       for (const e of v) e.isIntersecting ? vidni.add(e.target) : vidni.delete(e.target);
       gumb.classList.toggle('viden', !vidni.size);
