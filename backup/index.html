@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="sl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OLIFANT Čiščenje | Čistilni servis po vsej Sloveniji - čistilniservis.com</title>
+    <meta name="description" content="Profesionalno čiščenje poslovnih prostorov, stanovanj, blokov ter pranje fasad in delo na višini. OLIFANT d.o.o. - zanesljiv čistilni servis.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind Config for Custom Brand Colors -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            green: '#84BD00',
+                            greenHover: '#6FA000',
+                            greenLight: '#F3F9E8',
+                            dark: '#2D2E30',
+                            darker: '#1E1F21',
+                            grayBg: '#F8F9FA'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Dodatni gladki prehodi za harmoniko (FAQ) */
+        .faq-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease-out, opacity 0.3s ease;
+            opacity: 0;
+        }
+        .faq-item.active .faq-content {
+            max-height: 500px;
+            opacity: 1;
+        }
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+        }
+        .faq-icon {
+            transition: transform 0.3s ease;
+        }
+    </style>
+</head>
+<body class="font-sans text-[#2D2E30] bg-white antialiased selection:bg-[#84BD00] selection:text-white">
+
+    <!-- 1. ZGORNJA VRSTICA (Top Bar) -->
+    <div class="bg-[#2D2E30] text-gray-200 text-xs sm:text-sm py-2.5 px-4 border-b border-gray-700/50">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-4 sm:gap-6">
+                <a href="tel:041297908" class="flex items-center gap-1.5 hover:text-[#84BD00] transition-colors font-medium">
+                    <svg class="w-4 h-4 text-[#84BD00]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                    </svg>
+                    <span>041 297 908</span>
+                </a>
+                <a href="mailto:olifant.ciscenje@gmail.com" class="flex items-center gap-1.5 hover:text-[#84BD00] transition-colors">
+                    <svg class="w-4 h-4 text-[#84BD00]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                    </svg>
+                    <span>olifant.ciscenje@gmail.com</span>
+                </a>
+            </div>
+            <div class="flex items-center gap-1.5 text-gray-300">
+                <svg class="w-4 h-4 text-[#84BD00]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+                <span>Delovanje po celotni Sloveniji</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. NAVIGACIJSKA VRSTICA (Sticky Header) -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-sm border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logotip OLIFANT ČIŠČENJE -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="bg-[#84BD00] p-2 rounded-xl shadow-sm group-hover:bg-[#6FA000] transition-colors flex items-center justify-center">
+                        <!-- Stilski SVG slonček po vzoru logotipa -->
+                        <svg class="w-9 h-9 text-[#2D2E30]" viewBox="0 0 64 64" fill="currentColor">
+                            <path d="M48.5 22.2c-1.1-5.8-5.9-10.4-11.8-11.2-3.4-.5-6.9.4-9.7 2.4-2.1 1.5-3.7 3.6-4.5 6-.9-.3-1.9-.5-2.9-.5-4.8 0-8.7 3.9-8.7 8.7 0 2.9 1.4 5.5 3.6 7.1v14.8c0 1.9 1.6 3.5 3.5 3.5h5.2c1.9 0 3.5-1.6 3.5-3.5V41h6.8v8.5c0 1.9 1.6 3.5 3.5 3.5h5.2c1.9 0 3.5-1.6 3.5-3.5V34.1c2.4-1.5 4.2-3.9 4.8-6.8.5-2.3.2-4.6-.5-5.1zM19.6 30.8c-2.1 0-3.8-1.7-3.8-3.8s1.7-3.8 3.8-3.8 3.8 1.7 3.8 3.8-1.7 3.8-3.8 3.8zm29.7-4.5c-.6 2.8-2.9 5-5.8 5.4v-7.1c0-1.4 1.1-2.5 2.5-2.5 1.8 0 3.5 1.7 3.3 4.2z"/>
+                            <!-- Kapljice iz rilca -->
+                            <path d="M55 15c0 1.7-1.3 3-3 3s-3-1.3-3-3 3-5 3-5 3 3.3 3 5z" fill="#2D2E30"/>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-extrabold text-lg sm:text-xl tracking-tight text-[#2D2E30] leading-none">
+                            OLIFANT <span class="text-[#84BD00]">ČIŠČENJE</span>
+                        </span>
+                        <span class="text-xs font-medium text-gray-500 tracking-wider mt-0.5">čistilniservis.com</span>
+                    </div>
+                </a>
+
+                <!-- Namizni meni -->
+                <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-[#2D2E30]">
+                    <a href="#storitve" class="hover:text-[#84BD00] transition-colors">Storitve</a>
+                    <a href="#zakaj-mi" class="hover:text-[#84BD00] transition-colors">Zakaj mi</a>
+                    <a href="#postopek" class="hover:text-[#84BD00] transition-colors">Postopek</a>
+                    <a href="#pogosta-vprasanja" class="hover:text-[#84BD00] transition-colors">Pogosta vprašanja</a>
+                    <a href="#kontakt" class="hover:text-[#84BD00] transition-colors">Kontakt</a>
+                </nav>
+
+                <!-- CTA Gumb + Mobilni meni gumb -->
+                <div class="flex items-center gap-3">
+                    <a href="#kontakt" class="hidden sm:inline-flex items-center justify-center bg-[#84BD00] hover:bg-[#6FA000] text-white font-semibold text-sm px-5 py-2.5 rounded-xl shadow-sm hover:shadow transition-all">
+                        Brezplačna ponudba
+                    </a>
+                    <button id="mobile-menu-btn" aria-label="Odpri meni" class="md:hidden p-2 rounded-lg text-[#2D2E30] hover:bg-gray-100 transition-colors">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobilni meni -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 px-4 py-4 space-y-3 shadow-lg">
+            <a href="#storitve" class="mobile-link block py-2 px-3 rounded-lg font-medium hover:bg-[#F3F9E8] hover:text-[#6FA000]">Storitve</a>
+            <a href="#zakaj-mi" class="mobile-link block py-2 px-3 rounded-lg font-medium hover:bg-[#F3F9E8] hover:text-[#6FA000]">Zakaj mi</a>
+            <a href="#postopek" class="mobile-link block py-2 px-3 rounded-lg font-medium hover:bg-[#F3F9E8] hover:text-[#6FA000]">Postopek</a>
+            <a href="#pogosta-vprasanja" class="mobile-link block py-2 px-3 rounded-lg font-medium hover:bg-[#F3F9E8] hover:text-[#6FA000]">Pogosta vprašanja</a>
+            <a href="#kontakt" class="mobile-link block py-2 px-3 rounded-lg font-medium hover:bg-[#F3F9E8] hover:text-[#6FA000]">Kontakt</a>
+            <a href="#kontakt" class="mobile-link block text-center bg-[#84BD00] hover:bg-[#6FA000] text-white font-semibold py-3 rounded-xl mt-2">
+                Brezplačna ponudba
+            </a>
+        </div>
+    </header>
+
+    <!-- 3. HERO SEKCIJA -->
+    <section class="relative bg-gradient-to-br from-[#F3F9E8] via-white to-[#F8F9FA] pt-12 pb-20 lg:pt-20 lg:pb-28 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Besedilo -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 bg-white border border-[#84BD00]/30 text-[#6FA000] text-xs sm:text-sm font-semibold px-4 py-1.5 rounded-full shadow-sm">
+                        <span class="w-2 h-2 rounded-full bg-[#84BD00] animate-pulse"></span>
+                        Zanesljiv čistilni servis • OLIFANT d.o.o.
+                    </div>
+                    
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#2D2E30] tracking-tight leading-tight">
+                        Brezhibna čistoča za vaš <span class="text-[#84BD00]">dom</span> in <span class="text-[#84BD00]">poslovne prostore</span>
+                    </h1>
+                    
+                    <p class="text-base sm:text-lg text-gray-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Zanesljivo, hitro in kakovostno čiščenje po celotni Sloveniji. Od rednega vzdrževanja pisarn in stanovanj do zahtevnega čiščenja fasad ter dela na višini.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#kontakt" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#84BD00] hover:bg-[#6FA000] text-white font-semibold px-7 py-3.5 rounded-xl shadow-md hover:shadow-lg transition-all text-base">
+                            <span>Naroči brezplačen ogled</span>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                            </svg>
+                        </a>
+                        <a href="#storitve" class="w-full sm:w-auto inline-flex items-center justify-center bg-white hover:bg-gray-50 text-[#2D2E30] border border-gray-200 font-semibold px-7 py-3.5 rounded-xl shadow-sm transition-all text-base">
+                            Naše storitve
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Kartica s ključnimi poudarki -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-xl border border-gray-100 relative">
+                        <div class="absolute -top-4 -right-4 w-20 h-20 bg-[#84BD00]/10 rounded-full blur-xl"></div>
+                        <h3 class="text-lg font-bold text-[#2D2E30] mb-5 flex items-center gap-2">
+                            <span class="w-2 h-6 bg-[#84BD00] rounded-full"></span>
+                            Zakaj nam stranke zaupajo?
+                        </h3>
+                        
+                        <div class="space-y-4">
+                            <!-- Poudarek 1 -->
+                            <div class="flex items-start gap-4 p-3.5 rounded-xl bg-[#F8F9FA] hover:bg-[#F3F9E8] transition-colors">
+                                <div class="bg-[#84BD00] text-white p-2.5 rounded-lg shrink-0">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-[#2D2E30] text-sm sm:text-base">100% garancija zadovoljstva</h4>
+                                    <p class="text-xs sm:text-sm text-gray-600 mt-0.5">Delo opravimo temeljito in v skladu z vašimi najvišjimi pričakovanji.</p>
+                                </div>
+                            </div>
+
+                            <!-- Poudarek 2 -->
+                            <div class="flex items-start gap-4 p-3.5 rounded-xl bg-[#F8F9FA] hover:bg-[#F3F9E8] transition-colors">
+                                <div class="bg-[#84BD00] text-white p-2.5 rounded-lg shrink-0">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-[#2D2E30] text-sm sm:text-base">Ekološka čistila</h4>
+                                    <p class="text-xs sm:text-sm text-gray-600 mt-0.5">Uporabljamo profesionalna, okolju in ljudem prijazna čistilna sredstva.</p>
+                                </div>
+                            </div>
+
+                            <!-- Poudarek 3 -->
+                            <div class="flex items-start gap-4 p-3.5 rounded-xl bg-[#F8F9FA] hover:bg-[#F3F9E8] transition-colors">
+                                <div class="bg-[#84BD00] text-white p-2.5 rounded-lg shrink-0">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-[#2D2E30] text-sm sm:text-base">Prilagodljivi termini</h4>
+                                    <p class="text-xs sm:text-sm text-gray-600 mt-0.5">Čistimo takrat, ko vam najbolj ustreza – tudi izven delovnega časa.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. SEKCIJA STORITVE -->
+    <section id="storitve" class="py-16 sm:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-[#84BD00] font-bold text-sm uppercase tracking-wider">Naše storitve</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-[#2D2E30] mt-2">Celovite rešitve za vsak prostor</h2>
+                <p class="text-gray-600 mt-3 text-base">Prilagojeni paketi čiščenja za podjetja, stanovanjske objekte in zahtevnejša zunanja dela.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+                <!-- Storitev 1 -->
+                <div class="bg-[#F8F9FA] rounded-2xl p-6 border border-gray-100 hover:border-[#84BD00]/50 hover:shadow-lg transition-all flex flex-col justify-between group">
+                    <div>
+                        <div class="w-14 h-14 bg-[#F3F9E8] text-[#84BD00] rounded-xl flex items-center justify-center mb-5 group-hover:bg-[#84BD00] group-hover:text-white transition-colors">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-[#2D2E30] mb-3">Čiščenje poslovnih prostorov</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed mb-6">
+                            Dnevno, tedensko in intervalno čiščenje pisarn, trgovin in skladišč. Poskrbimo za urejeno delovno okolje, ki navduši zaposlene in stranke.
+                        </p>
+                    </div>
+                    <a href="#kontakt" onclick="selectService('Čiščenje poslovnih prostorov')" class="inline-flex items-center gap-1.5 text-sm font-bold text-[#6FA000] hover:text-[#2D2E30] transition-colors">
+                        <span>Pošlji povpraševanje</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                    </a>
+                </div>
+
+                <!-- Storitev 2 -->
+                <div class="bg-[#F8F9FA] rounded-2xl p-6 border border-gray-100 hover:border-[#84BD00]/50 hover:shadow-lg transition-all flex flex-col justify-between group">
+                    <div>
+                        <div class="w-14 h-14 bg-[#F3F9E8] text-[#84BD00] rounded-xl flex items-center justify-center mb-5 group-hover:bg-[#84BD00] group-hover:text-white transition-colors">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-[#2D2E30] mb-3">Čiščenje stanovanj in hiš</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed mb-6">
+                            Redno in generalno čiščenje, pomladansko čiščenje ter temeljito čiščenje po adaptacijah ali gradbenih delih.
+                        </p>
+                    </div>
+                    <a href="#kontakt" onclick="selectService('Čiščenje stanovanj in hiš')" class="inline-flex items-center gap-1.5 text-sm font-bold text-[#6FA000] hover:text-[#2D2E30] transition-colors">
+                        <span>Pošlji povpraševanje</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                    </a>
+                </div>
+
+                <!-- Storitev 3 -->
+                <div class="bg-[#F8F9FA] rounded-2xl p-6 border border-gray-100 hover:border-[#84BD00]/50 hover:shadow-lg transition-all flex flex-col justify-between group">
+                    <div>
+                        <div class="w-14 h-14 bg-[#F3F9E8] text-[#84BD00] rounded-xl flex items-center justify-center mb-5 group-hover:bg-[#84BD00] group-hover:text-white transition-colors">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4V10z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-[#2D2E30] mb-3">Čiščenje blokov in skupnih prostorov</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed mb-6">
+                            Redno vzdrževanje stopnišč, dvigal, vhodnih avlov in drugih skupnih prostorov večstanovanjskih stavb.
+                        </p>
+                    </div>
+                    <a href="#kontakt" onclick="selectService('Čiščenje blokov in skupnih prostorov')" class="inline-flex items-center gap-1.5 text-sm font-bold text-[#6FA000] hover:text-[#2D2E30] transition-colors">
+                        <span>Pošlji povpraševanje</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                    </a>
+                </div>
+
+                <!-- Storitev 4 -->
+                <div class="bg-[#F8F9FA] rounded-2xl p-6 border border-gray-100 hover:border-[#84BD00]/50 hover:shadow-lg transition-all flex flex-col justify-between group">
+                    <div>
+                        <div class="w-14 h-14 bg-[#F3F9E8] text-[#84BD00] rounded-xl flex items-center justify-center mb-5 group-hover:bg-[#84BD00] group-hover:text-white transition-colors">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-[#2D2E30] mb-3">Čiščenje fasad in delo na višini</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed mb-6">
+                            Nizkotlačno in visokotlačno pranje fasad, odstranjevanje alg in plesni, čiščenje stekel z dvigalko ter pranje tlakovcev.
+                        </p>
+                    </div>
+                    <a href="#kontakt" onclick="selectService('Čiščenje fasad in delo na višini')" class="inline-flex items-center gap-1.5 text-sm font-bold text-[#6FA000] hover:text-[#2D2E30] transition-colors">
+                        <span>Pošlji povpraševanje</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. SEKCIJA ZAKAJ IZBRATI OLIFANT D.O.O. -->
+    <section id="zakaj-mi" class="py-16 sm:py-24 bg-[#F8F9FA]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-[#84BD00] font-bold text-sm uppercase tracking-wider">Naše prednosti</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-[#2D2E30] mt-2">Zakaj izbrati Olifant d.o.o.?</h2>
+                <p class="text-gray-600 mt-3 text-base">Povezujemo izkušnje, sodobno opremo in osebni pristop za brezhibne rezultate.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 text-center">
+                    <div class="w-12 h-12 bg-[#F3F9E8] text-[#84BD00] rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                    </div>
+                    <h3 class="font-bold text-lg text-[#2D2E30] mb-2">Hitra izvedba</h3>
+                    <p class="text-sm text-gray-600">Odzivni smo na vaša povpraševanja in dela opravimo v dogovorjenih rokih brez nepotrebnega čakanja.</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 text-center">
+                    <div class="w-12 h-12 bg-[#F3F9E8] text-[#84BD00] rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
+                    </div>
+                    <h3 class="font-bold text-lg text-[#2D2E30] mb-2">Kakovost in natančnost</h3>
+                    <p class="text-sm text-gray-600">Posvetimo se vsakemu detajlu, saj verjamemo, da se prava čistoča skriva v skrbno očiščenih kotičkih.</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 text-center">
+                    <div class="w-12 h-12 bg-[#F3F9E8] text-[#84BD00] rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+                    </div>
+                    <h3 class="font-bold text-lg text-[#2D2E30] mb-2">Okolju prijazna čistila</h3>
+                    <p class="text-sm text-gray-600">Varna za ljudi, hišne ljubljenčke in občutljive površine, hkrati pa izjemno učinkovita proti umazaniji.</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 text-center">
+                    <div class="w-12 h-12 bg-[#F3F9E8] text-[#84BD00] rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                    </div>
+                    <h3 class="font-bold text-lg text-[#2D2E30] mb-2">Prilagodljivost urniku</h3>
+                    <p class="text-sm text-gray-600">Delamo v zgodnjih jutranjih, popoldanskih urah ali ob vikendih – popolnoma po vaših željah.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. SEKCIJA KAKO POTEKA SODELOVANJE -->
+    <section id="postopek" class="py-16 sm:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-[#84BD00] font-bold text-sm uppercase tracking-wider">Enostaven proces</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-[#2D2E30] mt-2">Kako poteka sodelovanje?</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+                <!-- Korak 1 -->
+                <div class="relative bg-[#F8F9FA] rounded-2xl p-8 border border-gray-100">
+                    <div class="w-12 h-12 bg-[#84BD00] text-white font-extrabold text-xl rounded-xl flex items-center justify-center mb-5 shadow-sm">
+                        1
+                    </div>
+                    <h3 class="text-xl font-bold text-[#2D2E30] mb-2">Povpraševanje</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        Pokličite nas na <strong>041 297 908</strong> ali izpolnite spodnji kontaktni obrazec z osnovnimi podatki o vaših prostorih.
+                    </p>
+                </div>
+
+                <!-- Korak 2 -->
+                <div class="relative bg-[#F8F9FA] rounded-2xl p-8 border border-gray-100">
+                    <div class="w-12 h-12 bg-[#84BD00] text-white font-extrabold text-xl rounded-xl flex items-center justify-center mb-5 shadow-sm">
+                        2
+                    </div>
+                    <h3 class="text-xl font-bold text-[#2D2E30] mb-2">Brezplačen ogled in ponudba</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        Po potrebi si prostore brezplačno ogledamo na lokaciji in vam pripravimo jasno, transparentno ter neobvezujočo ponudbo.
+                    </p>
+                </div>
+
+                <!-- Korak 3 -->
+                <div class="relative bg-[#F8F9FA] rounded-2xl p-8 border border-gray-100">
+                    <div class="w-12 h-12 bg-[#84BD00] text-white font-extrabold text-xl rounded-xl flex items-center justify-center mb-5 shadow-sm">
+                        3
+                    </div>
+                    <h3 class="text-xl font-bold text-[#2D2E30] mb-2">Brezhibna izvedba</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        Naša izkušena ekipa opravi čiščenje ob dogovorjenem terminu, z lastno opremo in profesionalnimi čistili.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. POGOSTA VPRAŠANJA (Accordion) -->
+    <section id="pogosta-vprasanja" class="py-16 sm:py-24 bg-[#F3F9E8]/60">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="text-[#84BD00] font-bold text-sm uppercase tracking-wider">Vprašanja in odgovori</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-[#2D2E30] mt-2">Pogosta vprašanja</h2>
+            </div>
+
+            <div class="space-y-4">
+                <!-- Vprašanje 1 -->
+                <div class="faq-item bg-white rounded-2xl border border-gray-200/80 shadow-sm overflow-hidden">
+                    <button class="faq-btn w-full text-left px-6 py-5 flex justify-between items-center gap-4 font-bold text-[#2D2E30] hover:text-[#6FA000] transition-colors">
+                        <span>Ali je ogled objekta pred pripravo ponudbe res brezplačen?</span>
+                        <svg class="faq-icon w-5 h-5 text-[#84BD00] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="faq-content px-6 pb-5 text-sm text-gray-600 leading-relaxed">
+                        Da, ogled vaših poslovnih prostorov, stanovanja, bloka ali fasade je popolnoma brezplačen in neobvezujoč. Na podlagi ogleda ocenimo obseg dela in pripravimo natančno ponudbo.
+                    </div>
+                </div>
+
+                <!-- Vprašanje 2 -->
+                <div class="faq-item bg-white rounded-2xl border border-gray-200/80 shadow-sm overflow-hidden">
+                    <button class="faq-btn w-full text-left px-6 py-5 flex justify-between items-center gap-4 font-bold text-[#2D2E30] hover:text-[#6FA000] transition-colors">
+                        <span>Kako poteka čiščenje fasad in ali je varno za zaključni sloj?</span>
+                        <svg class="faq-icon w-5 h-5 text-[#84BD00] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="faq-content px-6 pb-5 text-sm text-gray-600 leading-relaxed">
+                        Uporabljamo prilagojen pritisk (nizkotlačno ali visokotlačno pranje) glede na vrsto fasade ter specializirana sredstva za odstranjevanje alg, mahu in plesni. Postopek je popolnoma varen in ne poškoduje ometa ali barve.
+                    </div>
+                </div>
+
+                <!-- Vprašanje 3 -->
+                <div class="faq-item bg-white rounded-2xl border border-gray-200/80 shadow-sm overflow-hidden">
+                    <button class="faq-btn w-full text-left px-6 py-5 flex justify-between items-center gap-4 font-bold text-[#2D2E30] hover:text-[#6FA000] transition-colors">
+                        <span>Ali moram za čiščenje zagotoviti svoja čistila in opremo?</span>
+                        <svg class="faq-icon w-5 h-5 text-[#84BD00] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="faq-content px-6 pb-5 text-sm text-gray-600 leading-relaxed">
+                        Ne, za vse poskrbimo mi. Naša ekipa prinese vso potrebno profesionalno opremo, stroje in okolju prijazna čistilna sredstva.
+                    </div>
+                </div>
+
+                <!-- Vprašanje 4 -->
+                <div class="faq-item bg-white rounded-2xl border border-gray-200/80 shadow-sm overflow-hidden">
+                    <button class="faq-btn w-full text-left px-6 py-5 flex justify-between items-center gap-4 font-bold text-[#2D2E30] hover:text-[#6FA000] transition-colors">
+                        <span>V katerih regijah Slovenije delujete?</span>
+                        <svg class="faq-icon w-5 h-5 text-[#84BD00] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="faq-content px-6 pb-5 text-sm text-gray-600 leading-relaxed">
+                        Storitve izvajamo po celotni Sloveniji, tako za redno vzdrževanje poslovnih prostorov in blokov kot tudi za generalna čiščenja ter pranje fasad.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. KONTAKTNI OBRAZEC IN PODATKI PODJETJA -->
+    <section id="kontakt" class="py-16 sm:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                <!-- Podatki podjetja -->
+                <div class="lg:col-span-5 space-y-8">
+                    <div>
+                        <span class="text-[#84BD00] font-bold text-sm uppercase tracking-wider">Stopite v stik</span>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold text-[#2D2E30] mt-2">Zahtevajte brezplačno ponudbo</h2>
+                        <p class="text-gray-600 mt-3 text-base">
+                            Imate vprašanje ali želite rezervirati termin? Pokličite nas ali nam pošljite sporočilo – odgovorili vam bomo v najkrajšem možnem času.
+                        </p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4 p-4 rounded-2xl bg-[#F8F9FA] border border-gray-100">
+                            <div class="bg-[#84BD00] text-white p-3 rounded-xl shrink-0">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                            </div>
+                            <div>
+                                <div class="text-xs font-semibold text-gray-500 uppercase">Telefon</div>
+                                <a href="tel:041297908" class="text-lg font-bold text-[#2D2E30] hover:text-[#84BD00] transition-colors">041 297 908</a>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-4 p-4 rounded-2xl bg-[#F8F9FA] border border-gray-100">
+                            <div class="bg-[#84BD00] text-white p-3 rounded-xl shrink-0">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                            </div>
+                            <div>
+                                <div class="text-xs font-semibold text-gray-500 uppercase">E-pošta</div>
+                                <a href="mailto:olifant.ciscenje@gmail.com" class="text-base sm:text-lg font-bold text-[#2D2E30] hover:text-[#84BD00] transition-colors break-all">olifant.ciscenje@gmail.com</a>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-4 p-4 rounded-2xl bg-[#F8F9FA] border border-gray-100">
+                            <div class="bg-[#2D2E30] text-[#84BD00] p-3 rounded-xl shrink-0">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+                            </div>
+                            <div>
+                                <div class="text-xs font-semibold text-gray-500 uppercase">Podjetje</div>
+                                <div class="text-base font-bold text-[#2D2E30]">OLIFANT d.o.o.</div>
+                                <div class="text-xs text-gray-500">Delovanje po celotni Sloveniji</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kontaktni obrazec -->
+                <div class="lg:col-span-7">
+                    <div class="bg-[#F8F9FA] rounded-2xl p-6 sm:p-8 border border-gray-200/80 shadow-sm">
+                        <form id="contact-form" class="space-y-5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="ime" class="block text-sm font-semibold text-[#2D2E30] mb-1.5">Ime in priimek *</label>
+                                    <input type="text" id="ime" required placeholder="Janez Novak" class="w-full px-4 py-3 rounded-xl border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#84BD00] focus:border-transparent text-sm">
+                                </div>
+                                <div>
+                                    <label for="telefon" class="block text-sm font-semibold text-[#2D2E30] mb-1.5">Telefonska številka *</label>
+                                    <input type="tel" id="telefon" required placeholder="041 123 456" class="w-full px-4 py-3 rounded-xl border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#84BD00] focus:border-transparent text-sm">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="eposta" class="block text-sm font-semibold text-[#2D2E30] mb-1.5">E-poštni naslov *</label>
+                                    <input type="email" id="eposta" required placeholder="janez@podjetje.si" class="w-full px-4 py-3 rounded-xl border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#84BD00] focus:border-transparent text-sm">
+                                </div>
+                                <div>
+                                    <label for="storitev" class="block text-sm font-semibold text-[#2D2E30] mb-1.5">Izbira storitve</label>
+                                    <select id="storitev" class="w-full px-4 py-3 rounded-xl border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#84BD00] focus:border-transparent text-sm">
+                                        <option value="Čiščenje poslovnih prostorov">Čiščenje poslovnih prostorov</option>
+                                        <option value="Čiščenje stanovanj in hiš">Čiščenje stanovanj in hiš</option>
+                                        <option value="Čiščenje blokov in skupnih prostorov">Čiščenje blokov in skupnih prostorov</option>
+                                        <option value="Čiščenje fasad in delo na višini">Čiščenje fasad in delo na višini</option>
+                                        <option value="Drugo">Drugo povpraševanje</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="sporocilo" class="block text-sm font-semibold text-[#2D2E30] mb-1.5">Sporočilo / opis objekta *</label>
+                                <textarea id="sporocilo" rows="4" required placeholder="Opišite vrsto prostora, približno kvadraturo in želeno pogostost čiščenja..." class="w-full px-4 py-3 rounded-xl border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#84BD00] focus:border-transparent text-sm"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full bg-[#84BD00] hover:bg-[#6FA000] text-white font-bold py-3.5 px-6 rounded-xl shadow-md hover:shadow-lg transition-all text-base flex items-center justify-center gap-2">
+                                <span>Pošlji povpraševanje</span>
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+                            </button>
+                        </form>
+
+                        <!-- Obvestilo ob oddaji (brez alert()) -->
+                        <div id="form-success" class="hidden mt-5 p-4 rounded-xl bg-[#F3F9E8] border border-[#84BD00] text-[#2D2E30] flex items-start gap-3">
+                            <svg class="w-6 h-6 text-[#84BD00] shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            <div>
+                                <h4 class="font-bold text-sm">Hvala za vaše povpraševanje!</h4>
+                                <p class="text-xs text-gray-600 mt-1">Vaše sporočilo je bilo uspešno poslano. Kontaktirali vas bomo v najkrajšem možnem času.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. NOGA STRANI (Footer) -->
+    <footer class="bg-[#1E1F21] text-gray-300 pt-14 pb-8 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-gray-800">
+                <!-- Logotip in opis -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="bg-[#84BD00] p-2 rounded-xl flex items-center justify-center">
+                            <svg class="w-7 h-7 text-[#1E1F21]" viewBox="0 0 64 64" fill="currentColor">
+                                <path d="M48.5 22.2c-1.1-5.8-5.9-10.4-11.8-11.2-3.4-.5-6.9.4-9.7 2.4-2.1 1.5-3.7 3.6-4.5 6-.9-.3-1.9-.5-2.9-.5-4.8 0-8.7 3.9-8.7 8.7 0 2.9 1.4 5.5 3.6 7.1v14.8c0 1.9 1.6 3.5 3.5 3.5h5.2c1.9 0 3.5-1.6 3.5-3.5V41h6.8v8.5c0 1.9 1.6 3.5 3.5 3.5h5.2c1.9 0 3.5-1.6 3.5-3.5V34.1c2.4-1.5 4.2-3.9 4.8-6.8.5-2.3.2-4.6-.5-5.1zM19.6 30.8c-2.1 0-3.8-1.7-3.8-3.8s1.7-3.8 3.8-3.8 3.8 1.7 3.8 3.8-1.7 3.8-3.8 3.8zm29.7-4.5c-.6 2.8-2.9 5-5.8 5.4v-7.1c0-1.4 1.1-2.5 2.5-2.5 1.8 0 3.5 1.7 3.3 4.2z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <span class="font-extrabold text-lg text-white">OLIFANT <span class="text-[#84BD00]">ČIŠČENJE</span></span>
+                            <div class="text-xs text-gray-400">čistilniservis.com</div>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        Profesionalen čistilni servis za dom, poslovne prostore, bloke in višinska dela po celotni Sloveniji.
+                    </p>
+                </div>
+
+                <!-- Hitre povezave -->
+                <div>
+                    <h4 class="text-white font-bold mb-4 text-sm uppercase tracking-wider">Hitre povezave</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#storitve" class="hover:text-[#84BD00] transition-colors">Storitve</a></li>
+                        <li><a href="#zakaj-mi" class="hover:text-[#84BD00] transition-colors">Zakaj izbrati nas</a></li>
+                        <li><a href="#postopek" class="hover:text-[#84BD00] transition-colors">Postopek sodelovanja</a></li>
+                        <li><a href="#pogosta-vprasanja" class="hover:text-[#84BD00] transition-colors">Pogosta vprašanja</a></li>
+                        <li><a href="#kontakt" class="hover:text-[#84BD00] transition-colors">Brezplačna ponudba</a></li>
+                    </ul>
+                </div>
+
+                <!-- Kontakt -->
+                <div>
+                    <h4 class="text-white font-bold mb-4 text-sm uppercase tracking-wider">Kontakt</h4>
+                    <ul class="space-y-2.5 text-sm text-gray-400">
+                        <li class="text-white font-semibold">OLIFANT d.o.o.</li>
+                        <li>Tel: <a href="tel:041297908" class="hover:text-[#84BD00] transition-colors">041 297 908</a></li>
+                        <li>E-pošta: <a href="mailto:olifant.ciscenje@gmail.com" class="hover:text-[#84BD00] transition-colors">olifant.ciscenje@gmail.com</a></li>
+                        <li>Področje dela: Celotna Slovenija</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-gray-500">
+                <p>&copy; <span id="year"></span> OLIFANT d.o.o. Vse pravice pridržane.</p>
+                <p>čistilniservis.com</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript za interaktivnost -->
+    <script>
+        // Nastavi trenutno leto v nogi
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Mobilni meni
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Harmonika (FAQ)
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(item => {
+            const btn = item.querySelector('.faq-btn');
+            btn.addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+                faqItems.forEach(i => i.classList.remove('active'));
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        // Predizbira storitve ob kliku na kartico
+        function selectService(serviceName) {
+            const select = document.getElementById('storitev');
+            if (select) {
+                select.value = serviceName;
+            }
+        }
+
+        // Oddaja kontaktnega obrazca
+        const contactForm = document.getElementById('contact-form');
+        const formSuccess = document.getElementById('form-success');
+
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            formSuccess.classList.remove('hidden');
+            contactForm.reset();
+            setTimeout(() => {
+                formSuccess.classList.add('hidden');
+            }, 7000);
+        });
+    </script>
+</body>
+</html>
