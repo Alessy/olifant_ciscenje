@@ -146,6 +146,8 @@
   .paneli{background:var(--zelena);grid-template-columns:minmax(0,6fr) minmax(0,5fr)}
   .paneli li::marker{color:var(--crna)}
   .paneli img{order:2;border-radius:56px 0 0 0;object-position:60% 50%}
+  /* Stalna višina, da se slika ob odprtem vprašanju ne poveča in ne premakne */
+  @media (min-width:821px){#fasade{align-items:start}#fasade img{height:clamp(440px,29vw,560px)}}
 
   /* Prostori: tri fotografije ena ob drugi */
   .prostori{padding:clamp(56px,7vw,104px) var(--rob) clamp(8px,2vw,32px)}
